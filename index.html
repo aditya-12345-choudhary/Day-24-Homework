@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Digital Zoo Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #aaa;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+        }
+
+        .zone {
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            background: #dcedc8;
+            border: 2px solid #81c784;
+        }
+
+        button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        #output {
+            background: #e3f2fd;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            min-height: 40px;
+        }
+
+        .animal {
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🦁 My Digital Zoo Manager 🐘</h1>
+
+    <p class="text-center">
+        Welcome to my digital zoo! Explore different animal zones.
+    </p>
+
+    <!-- Zoo Container -->
+    <div id="zoo">
+
+        <div class="zone" id="lionZone">
+            <h3>🦁 Lion Zone</h3>
+            <p class="animal">King of the Jungle</p>
+        </div>
+
+        <div class="zone" id="elephantZone">
+            <h3>🐘 Elephant Zone</h3>
+            <p class="animal">The Gentle Giant</p>
+        </div>
+
+        <div class="zone" id="monkeyZone">
+            <h3>🐒 Monkey Zone</h3>
+            <p class="animal">The Playful Animal</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3>🔍 Explore the DOM Tree</h3>
+
+    <button onclick="showParent()">Show Parent</button>
+
+    <button onclick="showChildren()">Show Children</button>
+
+    <button onclick="showSibling()">Show Sibling</button>
+
+    <button onclick="checkNode()">Check Node Type</button>
+
+    <hr>
+
+    <h3>🎨 Update Zoo</h3>
+
+    <button onclick="changeContent()">Change Content</button>
+
+    <button onclick="changeStyle()">Change Style</button>
+
+    <button onclick="resetZoo()">Reset Zoo</button>
+
+    <div id="output">
+        <b>Output:</b> Click any button to explore the zoo!
+    </div>
+
+</div>
+
+<script>
+
+    // Getting the zoo container
+    let zoo = document.getElementById("zoo");
+
+    // Showing the parent node
+    function showParent() {
+        let lion = document.getElementById("lionZone");
+
+        document.getElementById("output").innerHTML =
+            "Parent Node: " + lion.parentElement.id;
+    }
+
+    // Showing child nodes
+    function showChildren() {
+        let children = zoo.children;
+
+        document.getElementById("output").innerHTML =
+            "Number of child elements: " + children.length +
+            "<br>First Child: " + children[0].id +
+            "<br>Second Child: " + children[1].id +
+            "<br>Third Child: " + children[2].id;
+    }
+
+    // Showing sibling node
+    function showSibling() {
+        let lion = document.getElementById("lionZone");
+
+        let sibling = lion.nextElementSibling;
+
+        document.getElementById("output").innerHTML =
+            "Lion Zone's Next Sibling: " + sibling.id;
+    }
+
+    // Checking node types
+    function checkNode() {
+        let lion = document.getElementById("lionZone");
+
+        document.getElementById("output").innerHTML =
+            "Element Node Type: " + lion.nodeType +
+            "<br>Text Node Type: " + lion.firstChild.nextSibling.nextSibling.nodeType;
+    }
+
+    // Changing webpage content
+    function changeContent() {
+        document.getElementById("lionZone").innerHTML =
+            "<h3>🦁 Lion Zone</h3><p>Welcome to the Lion's Home!</p>";
+
+        document.getElementById("output").innerHTML =
+            "Zoo content has been updated successfully!";
+    }
+
+    // Changing webpage styles
+    function changeStyle() {
+        document.getElementById("lionZone").style.backgroundColor = "#ffcc80";
+
+        document.getElementById("elephantZone").style.backgroundColor = "#b3e5fc";
+
+        document.getElementById("monkeyZone").style.backgroundColor = "#e1bee7";
+
+        document.getElementById("output").innerHTML =
+            "Zoo zone colours have been changed!";
+    }
+
+    // Resetting the webpage
+    function resetZoo() {
+        location.reload();
+    }
+
+</script>
+
+</body>
+</html>
